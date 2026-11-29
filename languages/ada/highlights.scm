@@ -128,7 +128,7 @@
 (parameter_specification ((_) . (identifier)) @variable.parameter)
 (parameter_specification (access_definition (identifier) @type))
 (aspect_association ((identifier) @type.super))
-(generic_instantiation name: (_) @function)
+(generic_instantiation ["function" "procedure"] name: (_) @function)
 (entry_declaration . (identifier) @function)
 (result_profile (identifier) @type.super)
 (result_profile (access_definition (identifier) @type.super))
@@ -140,17 +140,18 @@
 
 ; functions
 (function_specification name: (_) @function)
-(function_call name: (_) @function)
+(function_call name: (_) @function @function.call)
 
 ; procedures
 (procedure_specification name: (_) @function)
-(procedure_call_statement name: (_) @function)
+(procedure_call_statement name: (_) @function @function.call)
 
 ; packages
 (package_declaration name: (_) @title)
 (package_declaration endname: (_) @title)
 (package_body name: (_) @title)
 (package_body endname: (_) @title)
+(generic_instantiation "package" name: (_) @title)
 (subunit (identifier) @title)
 (private_type_declaration (identifier) @type)
 (private_extension_declaration (identifier) @type)
